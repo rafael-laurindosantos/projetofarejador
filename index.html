@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farejador de Plantas</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+
+    <main class="app-container">
+        
+        <div class="top-background result-top-expanded">
+            <img src="img/topo.png" alt="Ilustração Pet e Planta" class="top-image-bg">
+            
+            <header class="result-header">
+                <div class="header-spacer"></div>
+                <div class="result-title-container-blur">
+                    <h1 class="result-plant-name">Farejador<span class="logo-suffix">.app</span></h1>
+                    <p class="app-subtitle">Proteja seu pet da flora tóxica</p>
+                </div>
+            </header>
+        </div>
+
+        <div class="app-body">
+            <section class="upload-section">
+                <div class="upload-card" id="uploadCard">
+                    <div class="icon-circle" id="uploadIconContainer">
+                        <span class="material-icons-round icon-camera">add_a_photo</span>
+                    </div>
+                    <p class="upload-text" id="uploadText">Toque para tirar uma foto ou escolher da galeria</p>
+                </div>
+                <input type="file" id="fileInput" accept="image/*" capture="environment" style="display: none;">
+            </section>
+
+            <div class="app-actions">
+                <button class="btn-primary" id="btnAnalisar">Analisar Planta</button>
+                <button class="btn-secondary">Como funciona?</button>
+                <button class="btn-secondary btn-alert">Meu pet tem sintomas. E agora?</button>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <div class="nav-item active">
+                <span class="material-icons-round">home</span>
+                <span>Início</span>
+            </div>
+            <div class="nav-item">
+                <span class="material-icons-round">history</span>
+                <span>Histórico</span>
+            </div>
+            <div class="nav-item">
+                <span class="material-icons-round">pets</span>
+                <span>Meus Pets</span>
+            </div>
+        </nav>
+
+        <div class="modal-overlay" id="modalResultado">
+            <div class="modal-top-fixed">
+                <img src="img/topo.png" alt="Planta Analisada" class="top-image-bg">
+                <header class="result-header">
+                    <button class="btn-close-modal" id="btnFecharModal">
+                        <span class="material-icons-round">close</span>
+                    </button>
+                    <div class="result-title-container-blur">
+                        <h1 id="plantName" class="result-plant-name">Nome Popular</h1>
+                        <p id="plantSub" class="app-subtitle">Nome científico</p>
+                    </div>
+                </header>
+            </div>
+
+            <div class="modal-scroll-body" id="modalBodyDynamic">
+                
+                <div class="status-badge alert-danger" id="statusBadge">
+                    <span class="material-icons-round" id="statusIcon">gpp_maybe</span>
+                    <span id="statusText">Verificando...</span>
+                </div>
+
+                <div class="tabs-container">
+                    <button class="tab-button active" id="tab1">Abas</button>
+                    <button class="tab-button" id="tab2">Conteúdo</button>
+                </div>
+
+                <div class="info-content-card">
+                    <p class="info-text" id="infoText">
+                        Carregando informações do motor de IA...
+                    </p>
+                </div>
+
+                <div class="disclaimer-container">
+                    <p class="medical-disclaimer">
+                        *Aviso: Este aplicativo fornece dados de caráter meramente informativo. A consulta com um médico veterinário é indispensável em qualquer caso de suspeita ou emergência.
+                    </p>
+                </div>
+
+                <div class="modal-actions-container">
+                    <button class="btn-primary btn-emergency" id="btnEmergency">
+                        <span class="material-icons-round">phone</span>
+                        Ligar para Veterinário
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
